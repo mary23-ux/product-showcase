@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Gallery with Theme Toggle</title>
+  <style>
+    /* Root colors for light and dark */
+    :root {
+      --bg-light: #f5f5f5;
+      --text-light: #222;
+      --card-bg-light: #fff;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+
+      --bg-dark: #121212;
+      --text-dark: #eee;
+      --card-bg-dark: #1e1e1e;
+      --shadow-dark: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Default light theme */
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Toggle button */
+    #theme-toggle {
+      background-color: transparent;
+      border: 2px solid currentColor;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-bottom: 30px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #theme-toggle:hover {
+      background-color: currentColor;
+      color: var(--bg-light);
+    }
+
+    /* Gallery grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg-light);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px var(--shadow-light);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 0.8s forwards;
+    }
+
+    body.dark .card {
+      background-color: var(--card-bg-dark);
+      box-shadow: 0 4px 10px var(--shadow-dark);
+    }
+    .card {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+
+    /* Hover effect */
+    .card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
+}
+body.dark .card:hover {
+  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.5);
+}
+
+
+    /* Card content */
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      object-fit: cover;
+      height: 180px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px 0;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #666;
+      margin: 0 0 15px 0;
+      transition: color 0.3s ease;
+    }
+
+    body.dark .card p {
+      color: #aaa;
+    }
+
+    .card .price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #3b82f6;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="theme-toggle">Toggle Dark Mode</button>
+
+    <div class="gallery">
+      <div class="card" style="animation-delay: 0.2s;">
+        <img src="https://picsum.photos/id/1011/400/300" alt="Product 1" />
+        <h3>Mountain Backpack</h3>
+        <p>Durable and spacious for all your adventures.</p>
+        <div class="price">$120</div>
+      </div>
+
+      <div class="card" style="animation-delay: 0.4s;">
+        <img src="https://picsum.photos/id/1015/400/300" alt="Product 2" />
+        <h3>Running Shoes</h3>
+        <p>Lightweight and comfortable for daily runs.</p>
+        <div class="price">$85</div>
+      </div>
+
+      <div class="card" style="animation-delay: 0.6s;">
+        <img src="https://picsum.photos/id/1020/400/300" alt="Product 3" />
+        <h3>Wireless Headphones</h3>
+        <p>Crystal clear sound with noise cancellation.</p>
+        <div class="p
